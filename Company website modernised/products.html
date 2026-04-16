@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Shardeen IT Solutions Products — SIP2 Server, Logistics, Clique, Clique API and MVP plugins for every business need." />
+    <title>Our Products | Shardeen IT Solutions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- ── Navbar (injected by js/navbar.js) ── -->
+    <div id="site-navbar"></div>
+
+    <main class="flex-grow-1">
+
+        <!-- ── Hero ──────────────────────────────────────────── -->
+        <section class="page-hero" id="products-hero">
+            <div class="page-hero-content">
+                <span class="section-badge mb-4 d-inline-block"
+                      style="color:#a5b4fc;background:rgba(165,180,252,0.1);border-color:rgba(165,180,252,0.25);">
+                    Innovation At Core
+                </span>
+                <h1 class="font-headline fw-bold mb-3">Our Products</h1>
+                <p style="opacity:0.65;max-width:500px;margin:0 auto;font-size:1rem;color:#fff;">
+                    Powerful, customisable solutions built for every scale of business.
+                </p>
+                <div class="hero-accent-line"></div>
+            </div>
+        </section>
+
+        <!-- ── Core Products ──────────────────────────────────── -->
+        <section class="py-5 bg-white">
+            <div class="container py-3">
+                <div class="text-center mb-4">
+                    <span class="section-label">Flagship Products</span>
+                    <h2 class="h3 font-headline fw-bold text-dark mt-3 mb-1">Core Solutions</h2>
+                    <p class="text-muted small">Our proprietary products that power businesses across India.</p>
+                </div>
+
+                <div class="row g-4" id="products-grid">
+                    <!-- Injected by js/products.js -->
+                </div>
+
+                <!-- CTA -->
+                <div class="products-cta-bar mt-4">
+                    <button id="btn-request-demo"
+                            class="btn btn-purple-glow rounded-pill px-5 py-2 font-headline fw-bold hover-elevate shadow">
+                        <span class="material-symbols-outlined" style="font-size:16px; vertical-align:-3px; font-variation-settings:'FILL' 1;">play_arrow</span>
+                        Request Product Demo
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ── Footer (injected by js/footer.js) ── -->
+    <div id="site-footer"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Workshop on Introduction to Threads in Dr. D Y Patil." />
+    <title>Workshop Details | Shardeen IT Solutions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+    <style>
+        .workshop-detail-title {
+            color: #5b21b6; /* purple */
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 40px;
+            margin-bottom: 10px;
+        }
+
+        .workshop-date {
+            color: #4b5563;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .workshop-frame {
+            background: #ffffff;
+            border: 4px solid #10b981; /* Green border mimicking screenshot */
+            max-width: 1000px;
+            margin: 0 auto 60px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        /* Carousel styling for placeholders */
+        .carousel-placeholder {
+            width: 100%;
+            height: 400px;
+            background-color: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            border: 1px dashed #d1d5db;
+            border-radius: 8px;
+        }
+        
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            filter: invert(1) grayscale(100); /* Dark controls over light placeholders */
+        }
+        
+        .carousel-dark .carousel-indicators [data-bs-target] {
+            background-color: #5b21b6; /* Purple dots */
+        }
+
+        .workshop-desc {
+            color: #1f2937;
+            font-size: 0.95rem;
+            font-weight: 700; /* bold text from screenshot */
+            line-height: 1.8;
+            margin-top: 30px;
+            text-align: justify;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100 bg-white">
+
+    <div id="site-navbar"></div>
+
+    <main class="flex-grow-1" style="margin-top: 76px;">
+        
+        <section class="container px-4 text-center">
+            
+            <h1 class="workshop-detail-title">Workshop on Introduction to Threads in Dr. D Y Patil</h1>
+            <div class="workshop-date">Date : 06-Feb-2021</div>
+
+            <div class="workshop-frame text-start">
+                
+                <!-- Workshop Image Carousel -->
+                <div id="workshopCarousel" class="carousel carousel-dark slide shadow-sm rounded overflow-hidden" data-bs-ride="carousel">
+                    
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#workshopCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#workshopCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#workshopCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    </div>
+                    
+                    <div class="carousel-inner">
+                        <!-- Slide 1: The Poster -->
+                        <div class="carousel-item active" data-bs-interval="5000">
+                            <div class="carousel-placeholder">
+                                [Poster Image Placeholder: Introduction to Threads]
+                            </div>
+                        </div>
+                        <!-- Slide 2: Presentation Photo -->
+                        <div class="carousel-item" data-bs-interval="5000">
+                            <div class="carousel-placeholder">
+                                [Photo Placeholder: Presentation in Progress]
+                            </div>
+                        </div>
+                        <!-- Slide 3: Team Photo -->
+                        <div class="carousel-item">
+                            <div class="carousel-placeholder">
+                                [Photo Placeholder: Team Group Photo]
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="carousel-control-prev" type="button" data-bs-target="#workshopCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#workshopCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+
+                <!-- Description -->
+                <p class="workshop-desc mb-0">
+                    We are glad to share that Shardeen IT Solutions conducted workshop organized by Dr. D.Y. Patil Medical College, Hospital & Research Centre, Pimpri, Pune, on "Introduction to Threads" for their Software Development Cell, successfully on Feb-6th, 2021. We are overwhelmed by the amount of interest and response shown by the participants. We like to thank Dr. D.Y. Patil Medical College, Hospital & Research Centre, Pimpri, Pune and Jai Ram Choudhary sir in particular for giving us this opportunity. Kudos to every participants for the success of our workshop !!
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

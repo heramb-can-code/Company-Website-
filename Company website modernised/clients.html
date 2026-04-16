@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Shardeen IT Solutions — trusted by startups, enterprises, legal firms, educational institutions and more across India." />
+    <title>Our Clients | Shardeen IT Solutions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+    <style>
+        /* ── Clients Hero ──────────────────────────────────────── */
+        .clients-hero {
+            position: relative;
+            min-height: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0d0914 100%);
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+
+        /* Animated geometric blobs */
+        .clients-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle 600px at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(124, 58, 237, 0.15), transparent 80%),
+                radial-gradient(ellipse 60% 50% at 20% 60%, rgba(99, 102, 241, 0.2) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 60% at 80% 30%, rgba(244, 114, 182, 0.15) 0%, transparent 70%);
+            transition: background 0.1s ease;
+        }
+
+        @keyframes heroPulse {
+            from { opacity: 0.6; transform: scale(1); }
+            to   { opacity: 1;   transform: scale(1.05); }
+        }
+
+        /* Dot-grid texture overlay */
+        .clients-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        .clients-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .clients-hero-content h1 {
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        .clients-hero-content .hero-underline {
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, #6366f1, #f472b6);
+            border-radius: 99px;
+            margin: 1rem auto 0;
+        }
+
+        /* ── Stat strip ───────────────────────────────────────── */
+        .stat-strip {
+            background: linear-gradient(90deg, #6366f1 0%, #7c3aed 100%);
+            color: #fff;
+        }
+
+        .stat-strip .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: var(--font-headline, 'Outfit', sans-serif);
+        }
+
+        /* ── Filter pills ─────────────────────────────────────── */
+        #clients-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1.5px solid #d1d5db;
+            color: #6b7280;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--color-primary, #6366f1);
+            border-color: var(--color-primary, #6366f1);
+            color: #fff;
+        }
+
+        /* ── Client cards ─────────────────────────────────────── */
+        .client-card {
+            min-height: 140px;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            border-radius: 16px !important;
+        }
+
+        .client-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(99,102,241,0.15) !important;
+        }
+
+        .client-icon-wrap {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(244,114,182,0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .client-icon-wrap .material-symbols-outlined {
+            font-size: 26px;
+            font-variation-settings: 'FILL' 1, 'wght' 400;
+        }
+
+        /* ── Client logo images ───────────────────────────── */
+        .client-logo-wrap {
+            width: 80px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .client-logo-img {
+            max-width: 80px;
+            max-height: 56px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 6px;
+            transition: transform 0.22s ease, opacity 0.22s ease;
+        }
+
+        .client-card:hover .client-logo-img {
+            transform: scale(1.06);
+            opacity: 1;
+        }
+
+        .client-name {
+            font-size: 0.76rem;
+            line-height: 1.35;
+            color: #1f2937;
+        }
+
+        .client-badge {
+            font-size: 0.65rem;
+            background: rgba(99,102,241,0.1);
+            color: #6366f1;
+            border: 1px solid rgba(99,102,241,0.2);
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            padding: 2px 8px;
+        }
+
+        /* card entrance animation */
+        .client-card-col {
+            animation: cardFadeUp 0.4s ease both;
+        }
+
+        @keyframes cardFadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* stagger via nth-child */
+        .client-card-col:nth-child(2)  { animation-delay: 0.05s; }
+        .client-card-col:nth-child(3)  { animation-delay: 0.10s; }
+        .client-card-col:nth-child(4)  { animation-delay: 0.15s; }
+        .client-card-col:nth-child(5)  { animation-delay: 0.20s; }
+        .client-card-col:nth-child(6)  { animation-delay: 0.25s; }
+        .client-card-col:nth-child(7)  { animation-delay: 0.30s; }
+        .client-card-col:nth-child(8)  { animation-delay: 0.35s; }
+        .client-card-col:nth-child(9)  { animation-delay: 0.40s; }
+        .client-card-col:nth-child(n+10) { animation-delay: 0.45s; }
+
+        /* ── CTA strip ───────────────────────────────────────── */
+        .clients-cta {
+            background: linear-gradient(135deg, #f8fafc 0%, #ede9fe 100%);
+            border-top: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- ── Navbar (injected by js/navbar.js) ── -->
+    <div id="site-navbar"></div>
+
+    <main class="flex-grow-1">
+
+        <!-- ── Hero ──────────────────────────────────────────── -->
+        <section class="clients-hero py-5">
+            <div class="clients-hero-content px-4">
+                <span class="d-inline-block px-3 py-1 rounded-pill border border-white border-opacity-25 text-white text-uppercase fw-bold small tracking-widest mb-4"
+                      style="background: rgba(255,255,255,0.08); letter-spacing: 0.12em;">
+                    Trusted Across Industries
+                </span>
+                <h1 class="font-headline fw-bold mb-0">Our Clients</h1>
+                <p class="text-white mt-3 mb-0" style="opacity: 0.7; font-size: 1.05rem; max-width: 520px; margin: 0 auto;">
+                    From lean startups to established institutions — we're proud to serve them all.
+                </p>
+                <div class="hero-underline"></div>
+            </div>
+        </section>
+
+        <!-- ── Stat Strip ─────────────────────────────────────── -->
+        <section class="stat-strip py-4">
+            <div class="container">
+                <div class="row g-3 text-center">
+                    <div class="col-4">
+                        <div class="stat-number" id="client-count">0+</div>
+                        <div class="small fw-semibold text-white opacity-75 text-uppercase mt-1" style="letter-spacing: 0.08em;">Happy Clients</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat-number">8+</div>
+                        <div class="small fw-semibold text-white opacity-75 text-uppercase mt-1" style="letter-spacing: 0.08em;">Industries Served</div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat-number">10+</div>
+                        <div class="small fw-semibold text-white opacity-75 text-uppercase mt-1" style="letter-spacing: 0.08em;">Years of Trust</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Client Grid ────────────────────────────────────── -->
+        <section class="py-5">
+            <div class="container py-3">
+
+                <!-- Section header -->
+                <div class="text-center mb-4">
+                    <h2 class="h3 font-headline fw-bold text-dark mb-2">Brands That Trust Us</h2>
+                    <p class="text-muted mx-auto mb-4" style="max-width: 520px;">
+                        We've partnered with organisations across logistics, education, legal, healthcare, technology and more.
+                    </p>
+                    <!-- Filter pills rendered by clients.js -->
+                    <div id="clients-filter" class="mb-4"></div>
+                </div>
+
+                <!-- Client cards rendered by clients.js -->
+                <div class="row g-3" id="clients-grid"></div>
+
+            </div>
+        </section>
+
+        <!-- ── CTA ────────────────────────────────────────────── -->
+        <section class="clients-cta py-5">
+            <div class="container text-center py-3">
+                <span class="material-symbols-outlined text-primary-custom mb-3"
+                      style="font-size: 2.5rem; font-variation-settings: 'FILL' 1;">diversity_3</span>
+                <h2 class="h3 font-headline fw-bold text-dark mb-3">Ready to Join the Family?</h2>
+                <p class="text-muted mb-4 mx-auto" style="max-width: 480px;">
+                    Let's talk about your unique business needs and craft a solution that's built exactly for you.
+                </p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <button id="btn-strategy-session"
+                            class="btn btn-purple-glow rounded-pill px-5 py-2 font-headline fw-bold hover-elevate shadow">
+                        Schedule a Call
+                    </button>
+                    <a href="mailto:support@shardeen.com"
+                       class="btn btn-outline-secondary rounded-pill px-5 py-2 font-headline fw-bold">
+                        Email Us
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ── Footer (injected by js/footer.js) ── -->
+    <div id="site-footer"></div>
+
+    <!-- Scripts: Bootstrap → shared components → page logic -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/clients.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

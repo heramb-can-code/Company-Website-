@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Shardeen IT Solutions — personalised, affordable IT solutions for startups and enterprises alike." />
+    <title>Shardeen IT Solutions | Digital Architects</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+    <style>
+        /* ── Hero gradient text ── */
+        .hero-gradient-text {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ── Typing cursor ── */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1em;
+            background: var(--primary);
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blink 0.9s infinite;
+            border-radius: 2px;
+        }
+        @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+
+        /* ── Floating info card ── */
+        .hero-float-card {
+            animation: floatCard 4s ease-in-out infinite;
+        }
+        @keyframes floatCard {
+            0%,100% { transform: translateY(0); }
+            50%      { transform: translateY(-10px); }
+        }
+
+        /* ── Process step connector ── */
+        .process-steps .step-connector {
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .process-steps .step-connector {
+                display: block;
+                position: absolute;
+                top: 2rem;
+                right: -50%;
+                width: 100%;
+                height: 2px;
+                background: linear-gradient(90deg, #7c3aed44, transparent);
+            }
+        }
+
+        /* ── Testimonials ── */
+        .testimonials-section {
+            background: linear-gradient(135deg, #f9f1ff 0%, #f3ebf9 100%);
+        }
+
+        /* ── CTA section inner glow ── */
+        .cta-inner {
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-inner::before {
+            content: '';
+            position: absolute;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.07);
+            top: -100px; right: -100px;
+            animation: blobFloat 7s ease-in-out infinite alternate;
+        }
+        .cta-inner::after {
+            content: '';
+            position: absolute;
+            width: 250px; height: 250px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            bottom: -60px; left: -60px;
+            animation: blobFloat 9s ease-in-out infinite alternate-reverse;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- ── Navbar (injected by js/navbar.js) ── -->
+    <div id="site-navbar"></div>
+
+    <main class="flex-grow-1">
+
+        <!-- ══════════════════════════════════════════════
+             HERO SECTION — animated blobs + particles
+        ══════════════════════════════════════════════ -->
+        <section class="min-vh-100 d-flex align-items-center position-relative overflow-hidden py-5">
+
+            <!-- Background blobs -->
+            <div class="hero-blob hero-blob-1"></div>
+            <div class="hero-blob hero-blob-2"></div>
+            <div class="hero-blob hero-blob-3"></div>
+
+            <!-- Floating particles host -->
+            <div class="hero-particles-host position-absolute w-100 h-100" style="top:0;left:0;pointer-events:none;overflow:hidden;"></div>
+
+            <div class="container px-4 px-lg-5 position-relative" style="z-index:2;">
+                <div class="row align-items-center gy-5 mt-5">
+
+                    <!-- Left: text -->
+                    <div class="col-lg-7">
+                        <span class="section-badge mb-4 d-inline-block" data-aos="fade-down">Innovative Solutions</span>
+                        <h1 class="display-3 font-headline fw-bold text-dark mb-4 lh-base" data-aos="fade-up" data-aos-delay="100">
+                            Your Business, Your Requirement<br/>
+                            <span class="hero-gradient-text fst-italic">Your Personalised Solution</span>
+                        </h1>
+                        <p class="lead text-muted mb-5 pe-lg-5" data-aos="fade-up" data-aos-delay="200">
+                            At Shardeen we deliver solutions you desire to advance your business coupled with ease of interaction. Break the stereotype of adapting to other's solutions and create your own.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3" data-aos="fade-up" data-aos-delay="300">
+                            <button id="btn-get-started"
+                                    class="btn luminous-gradient text-white btn-lg rounded-pill px-5 py-3 font-headline fw-bold hover-elevate shadow btn-magnetic">
+                                Get Started Now
+                                <span class="material-symbols-outlined ms-1" style="vertical-align:-4px;font-size:20px;">arrow_forward</span>
+                            </button>
+                            <a href="products.html"
+                               class="btn btn-light btn-lg rounded-pill px-5 py-3 font-headline fw-bold d-flex align-items-center gap-2 hover-elevate shadow-sm text-dark">
+                                <span class="material-symbols-outlined text-primary-custom">apps</span>
+                                View Products
+                            </a>
+                        </div>
+
+                        <!-- Trust indicators -->
+                        <div class="d-flex align-items-center gap-4 mt-5" data-aos="fade-up" data-aos-delay="400">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-success" style="font-size:20px;font-variation-settings:'FILL' 1;">verified</span>
+                                <span class="small text-muted fw-medium">ISO Certified</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-warning" style="font-size:20px;font-variation-settings:'FILL' 1;">star</span>
+                                <span class="small text-muted fw-medium">5-Star Support</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-primary-custom" style="font-size:20px;font-variation-settings:'FILL' 1;">lock</span>
+                                <span class="small text-muted fw-medium">100% Secure</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: hero image + floating card -->
+                    <div class="col-lg-5 position-relative" data-aos="fade-left" data-aos-delay="200">
+                        <div class="hero-img-container position-relative z-1">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPrMZMOPrZBldyNV5m8wuKKyaGT6X6zJqBgaVdfOFM-IkukDQFke2Cvnz915QsSijjCoyVLbGy3NoL-zQI-9y9CAxbRXSsGslxEDqLpXKC4Zvn_FlhLy-DtAkKrWfoILf58wAayy4llE_-Y_F9iE9DQmxXCqr0GGkVR8wXBhZtQLktIFxCW5GnSEIFgeXzwDQZKhzGGFNo57qAoovAzIWgYvRCgb-Ao-M5Eof6zfQDaDWxuqW38runpuO7YLW-t7xyoZHuEXIKWug" alt="Hero" class="img-fluid" />
+                        </div>
+                        <!-- Floating glass card -->
+                        <div class="position-absolute hero-float-card z-2"
+                             style="bottom:-10px; left:-30px; max-width:210px;">
+                            <div class="glass-card p-4 shadow-lg text-center border-0" style="border-radius:1.25rem;">
+                                <p class="font-headline fw-bold mb-1" style="font-size:2rem; background:linear-gradient(135deg,#7c3aed,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">99.9%</p>
+                                <p class="text-muted small fw-bold text-uppercase mb-0" style="font-size:0.7rem;letter-spacing:.05em;">System Uptime</p>
+                            </div>
+                        </div>
+                        <!-- Second float card -->
+                        <div class="position-absolute z-2"
+                             style="top:20px; right:-20px; max-width:170px; animation: floatCard 5s 1.5s ease-in-out infinite;">
+                            <div class="glass-card p-3 shadow border-0 d-flex align-items-center gap-2" style="border-radius:1rem;">
+                                <span class="material-symbols-outlined text-primary-custom" style="font-variation-settings:'FILL' 1;font-size:28px;">thumb_up</span>
+                                <div>
+                                    <p class="fw-bold mb-0 small">100%</p>
+                                    <p class="text-muted mb-0" style="font-size:0.7rem;">Client Satisfaction</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════
+             TRUST LOGOS STRIP
+        ══════════════════════════════════════════════ -->
+        <section class="py-4 bg-white border-top border-bottom">
+            <div class="container">
+                <p class="text-center text-muted small text-uppercase fw-bold mb-3" style="letter-spacing:.1em;">Trusted by businesses across India</p>
+                <div class="trust-strip">
+                    <div class="trust-track">
+                        <!-- duplicated for seamless loop -->
+                        <span class="trust-logo">• Rightways Air Logistics</span>
+                        <span class="trust-logo">• DY Patil Infotech Society</span>
+                        <span class="trust-logo">• Menon Verma LLP</span>
+                        <span class="trust-logo">• preheal</span>
+                        <span class="trust-logo">• RecruitInflux</span>
+                        <span class="trust-logo">• Microstep</span>
+                        <span class="trust-logo">• The Learning Hub</span>
+                        <span class="trust-logo">• 22gramss</span>
+                        <span class="trust-logo">• Margdarshak</span>
+                        <span class="trust-logo">• Swift In IT Consulting</span>
+                        <span class="trust-logo">• Phenix Bay Legal</span>
+                        <span class="trust-logo">• Truly Virtually</span>
+                        <!-- duplicate for infinite scroll -->
+                        <span class="trust-logo">• Rightways Air Logistics</span>
+                        <span class="trust-logo">• DY Patil Infotech Society</span>
+                        <span class="trust-logo">• Menon Verma LLP</span>
+                        <span class="trust-logo">• preheal</span>
+                        <span class="trust-logo">• RecruitInflux</span>
+                        <span class="trust-logo">• Microstep</span>
+                        <span class="trust-logo">• The Learning Hub</span>
+                        <span class="trust-logo">• 22gramss</span>
+                        <span class="trust-logo">• Margdarshak</span>
+                        <span class="trust-logo">• Swift In IT Consulting</span>
+                        <span class="trust-logo">• Phenix Bay Legal</span>
+                        <span class="trust-logo">• Truly Virtually</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════
+             STATS STRIP
+        ══════════════════════════════════════════════ -->
+        <section class="py-5 bg-surface-container-low">
+            <div class="container px-4 px-lg-5">
+                <div class="row g-0 text-center">
+                    <div class="col-6 col-md-3 stat-item" data-aos="fade-up" data-aos-delay="0">
+                        <h3 class="display-5 font-headline fw-bold mb-1" style="background:linear-gradient(135deg,#7c3aed,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"
+                            data-count-to="10" data-count-suffix="+">10+</h3>
+                        <p class="text-muted small text-uppercase fw-bold mb-0">Years Experience</p>
+                    </div>
+                    <div class="col-6 col-md-3 stat-item" data-aos="fade-up" data-aos-delay="100">
+                        <h3 class="display-5 font-headline fw-bold mb-1" style="background:linear-gradient(135deg,#7c3aed,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"
+                            data-count-to="50" data-count-suffix="+">50+</h3>
+                        <p class="text-muted small text-uppercase fw-bold mb-0">Clients Served</p>
+                    </div>
+                    <div class="col-6 col-md-3 stat-item" data-aos="fade-up" data-aos-delay="200">
+                        <h3 class="display-5 font-headline fw-bold mb-1" style="background:linear-gradient(135deg,#7c3aed,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;"
+                            data-count-to="100" data-count-suffix="%">100%</h3>
+                        <p class="text-muted small text-uppercase fw-bold mb-0">Personalised</p>
+                    </div>
+                    <div class="col-6 col-md-3 stat-item" data-aos="fade-up" data-aos-delay="300">
+                        <h3 class="display-5 font-headline fw-bold mb-1" style="background:linear-gradient(135deg,#7c3aed,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">24/7</h3>
+                        <p class="text-muted small text-uppercase fw-bold mb-0">Expert Support</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════
+             WHY SHARDEEN — process steps
+        ══════════════════════════════════════════════ -->
+        <section id="why-shardeen" class="py-5 my-3">
+            <div class="container px-4 px-lg-5">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <span class="section-badge mb-3 d-inline-block">Our Approach</span>
+                    <h2 class="display-5 font-headline fw-bold text-dark mb-3">Why Shardeen?</h2>
+                    <p class="lead text-muted mx-auto" style="max-width:800px;">
+                        Because we know what it takes for your business to cherish. Every business is unique — and demands a unique IT solution. We deliver the best affordable IT solution tailored specifically for yours.
+                    </p>
+                </div>
+
+                <h3 class="h4 font-headline fw-bold text-center mb-5">
+                    Steps to Materialise Your Idea
+                    <span class="material-symbols-outlined text-primary-custom ms-1" style="vertical-align:middle;font-variation-settings:'FILL' 1;">lightbulb</span>
+                </h3>
+
+                <div class="row g-4 process-steps">
+                    <div class="col-md-3" data-aos="fade-up" data-aos-delay="0">
+                        <div class="card glass-card hover-elevate h-100 p-4 border shadow-sm text-start" data-tilt>
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <span class="fw-bold font-headline" style="font-size:2.5rem;color:rgba(124,58,237,0.15);">01</span>
+                                <span class="material-symbols-outlined text-primary-custom icon-lg">play_circle</span>
+                            </div>
+                            <h4 class="h5 font-headline fw-bold mb-2">Tell Us Your Story</h4>
+                            <p class="text-muted small mb-0">Share your requirements, challenges, and every detail of your business needs.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card glass-card hover-elevate h-100 p-4 border shadow-sm text-start" data-tilt>
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <span class="fw-bold font-headline" style="font-size:2.5rem;color:rgba(124,58,237,0.15);">02</span>
+                                <span class="material-symbols-outlined text-primary-custom icon-lg">lightbulb</span>
+                            </div>
+                            <h4 class="h5 font-headline fw-bold mb-2">Get Your Solution</h4>
+                            <p class="text-muted small mb-0">We craft all possible, affordable solutions tailored to your exact requirements.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card glass-card hover-elevate h-100 p-4 border shadow-sm text-start" data-tilt>
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <span class="fw-bold font-headline" style="font-size:2.5rem;color:rgba(124,58,237,0.15);">03</span>
+                                <span class="material-symbols-outlined text-primary-custom icon-lg">thumb_up</span>
+                            </div>
+                            <h4 class="h5 font-headline fw-bold mb-2">Walk Along Us</h4>
+                            <p class="text-muted small mb-0">Review and approve development code by code. New ideas are always welcome.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+                        <div class="card glass-card hover-elevate h-100 p-4 border shadow-sm text-start" data-tilt>
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <span class="fw-bold font-headline" style="font-size:2.5rem;color:rgba(124,58,237,0.15);">04</span>
+                                <span class="material-symbols-outlined text-primary-custom icon-lg">rocket_launch</span>
+                            </div>
+                            <h4 class="h5 font-headline fw-bold mb-2">Dream, A Reality!</h4>
+                            <p class="text-muted small mb-0">We extend to training and support to ensure your team's smooth transition.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════
+             MVP PLUGINS SECTION
+        ══════════════════════════════════════════════ -->
+        <section class="py-5 bg-surface-container-low border-top border-bottom">
+            <div class="container px-4 px-lg-5 py-4">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <span class="section-badge mb-3 d-inline-block">Minimum Viable Product</span>
+                    <h2 class="display-5 font-headline fw-bold mt-2">Start Lean, Scale Fast</h2>
+                    <p class="text-muted mt-3 mx-auto" style="max-width:780px;">
+                        A <strong>Minimum Viable Product (MVP)</strong> is a product with just enough features to satisfy early customers. Minimal in investment, viable in production — and infinitely expandable with our on-fly plugins.
+                    </p>
+                    <h4 class="h5 font-headline fw-bold mt-4 mb-0 text-muted">Plugins that can be Integrated on the Fly</h4>
+                </div>
+
+                <div class="row g-3 mx-auto" style="max-width:1100px;">
+                    <!-- Row of MVP plugins (alternating purple/glass cards) -->
+                    <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="0">
+                        <div class="card bg-primary-custom hover-elevate h-100 p-2 border-0 shadow text-center rounded-3xl" data-tilt>
+                            <div class="card-body">
+                                <span class="material-symbols-outlined icon-lg mb-2 text-white" style="font-variation-settings:'FILL' 1;">task</span>
+                                <h4 class="h6 fw-bold text-white mb-0">Project Management</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="75">
+                        <div class="card glass-card hover-elevate h-100 p-2 border shadow-sm text-center rounded-3xl" data-tilt>
+                            <div class="card-body">
+                                <span class="material-symbols-outlined text-primary-custom icon-lg mb-2" style="font-variation-settings:'FILL' 1;">local_shipping</span>
+                                <h4 class="h6 fw-bold text-dark mb-0">Freight Management</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="150">
+                        <div class="card glass-card hover-elevate h-100 p-2 border shadow-sm text-center rounded-3xl" data-tilt>
+                            <div class="card-body">
+                                <span class="material-symbols-outlined text-primary-custom icon-lg mb-2" style="font-variation-settings:'FILL' 1;">description</span>
+                                <h4 class="h6 fw-bold text-dark mb-0">Document Management</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="225">
+                        <div class="card glass-card hover-elevate h-100 p-2 border shadow-sm text-center rounded-3xl" data-tilt>
+                            <div class="card-body">
+                                <span class="material-symbols-outlined text-primary-custom icon-lg mb-2" style="font-variation-settings:'FILL' 1;">add_task</span>
+                                <h4 class="h6 fw-bold text-dark mb-0">Task Management</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                        <div class="card glass-card hover-elevate h-100 p-2 border shadow-sm text-center rounded-3xl" data-tilt>
+                            <div class="card-body">
+                                <span class="material-symbols-outlined text-primary-custom icon-lg mb-2" style="font-variation-settings:'FILL' 1;">route</span>
+                                <h4 class="h6 fw-bold text-dark mb-0">Tracking Projects &amp; Tasks</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="375">
+                        <div class="card glass-card hover-elevate h-100 p-2 border shadow-sm text-center rounded-3xl" data-tilt>
+                            <div class="card-body">
+                                <span class="material-symbols-outlined text-primary-custom icon-lg mb-2" style="font-variation-settings:'FILL' 1;">article</span>
+                                <h4 class="h6 fw-bold text-dark mb-0">Blog Management</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="450">
+                        <div class="card glass-card hover-elevate h-100 p-2 border shadow-sm text-center rounded-3xl" data-tilt>
+                            <div class="card-body">
+                                <span class="material-symbols-outlined text-primary-custom icon-lg mb-2" style="font-variation-settings:'FILL' 1;">shopping_cart</span>
+                                <h4 class="h6 fw-bold text-dark mb-0">Order Management</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="525">
+                        <div class="card glass-card hover-elevate h-100 p-2 border shadow-sm text-center rounded-3xl" data-tilt>
+                            <div class="card-body">
+                                <span class="material-symbols-outlined text-primary-custom icon-lg mb-2" style="font-variation-settings:'FILL' 1;">receipt_long</span>
+                                <h4 class="h6 fw-bold text-dark mb-0">Invoice Management</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="200">
+                    <a href="mvp.html" class="btn btn-purple-glow rounded-pill px-5 py-2 font-headline fw-bold hover-elevate shadow btn-magnetic">
+                        Learn about MVP
+                        <span class="material-symbols-outlined ms-1" style="vertical-align:-4px;font-size:18px;">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════
+             PRODUCTS SECTION
+        ══════════════════════════════════════════════ -->
+        <section class="py-5">
+            <div class="container py-4 px-4 px-lg-5">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <span class="section-badge mb-3 d-inline-block">Flagship Products</span>
+                    <h2 class="display-5 font-headline fw-bold mt-2">Our Products</h2>
+                    <p class="text-muted mt-3 mx-auto" style="max-width:700px;">
+                        Powerful, customisable products built for every scale. From startups to enterprises, we have a solution that fits.
+                    </p>
+                </div>
+
+                <div class="row g-4 justify-content-center mx-auto" style="max-width:1000px;">
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="0">
+                        <a href="product-sip2.html" class="text-decoration-none">
+                            <div class="card glass-card hover-elevate service-card h-100 p-4 border shadow-sm text-center" data-tilt>
+                                <div class="card-body">
+                                    <span class="material-symbols-outlined text-primary-custom icon-lg mb-3" style="font-variation-settings:'FILL' 1;">dns</span>
+                                    <h3 class="h5 font-headline fw-bold mb-2 text-dark">SIP2 Server</h3>
+                                    <p class="text-muted small mb-0">Standard Interchange Protocol v2 server for library management systems.</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <a href="product-logistics.html" class="text-decoration-none">
+                            <div class="card glass-card hover-elevate service-card h-100 p-4 border shadow-sm text-center" data-tilt>
+                                <div class="card-body">
+                                    <span class="material-symbols-outlined text-primary-custom icon-lg mb-3" style="font-variation-settings:'FILL' 1;">local_shipping</span>
+                                    <h3 class="h5 font-headline fw-bold mb-2 text-dark">Logistics Solution</h3>
+                                    <p class="text-muted small mb-0">End-to-end freight and logistics management built for Indian businesses.</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                        <a href="product-clique.html" class="text-decoration-none">
+                            <div class="card glass-card hover-elevate service-card h-100 p-4 border shadow-sm text-center" data-tilt>
+                                <div class="card-body">
+                                    <span class="material-symbols-outlined text-primary-custom icon-lg mb-3" style="font-variation-settings:'FILL' 1;">integration_instructions</span>
+                                    <h3 class="h5 font-headline fw-bold mb-2 text-dark">Clique</h3>
+                                    <p class="text-muted small mb-0">Seamless Excel to Tally integration — zero manual re-entry, zero errors.</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+                        <a href="product-clique-api.html" class="text-decoration-none">
+                            <div class="card glass-card hover-elevate service-card h-100 p-4 border shadow-sm text-center" data-tilt>
+                                <div class="card-body">
+                                    <span class="material-symbols-outlined text-primary-custom icon-lg mb-3" style="font-variation-settings:'FILL' 1;">api</span>
+                                    <h3 class="h5 font-headline fw-bold mb-2 text-dark">Clique API</h3>
+                                    <p class="text-muted small mb-0">A powerful REST API for programmatic Tally integration in your apps.</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="text-center mt-5" data-aos="fade-up" data-aos-delay="100">
+                    <a href="products.html" class="btn bg-primary-custom text-white rounded-pill px-5 py-2 font-headline fw-bold hover-elevate shadow btn-magnetic">
+                        All Products →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════
+             SERVICES SECTION
+        ══════════════════════════════════════════════ -->
+        <section class="py-5 bg-surface-container-low border-top border-bottom">
+            <div class="container py-4 px-4 px-lg-5">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <span class="section-badge mb-3 d-inline-block">Excellence At Work</span>
+                    <h2 class="display-5 font-headline fw-bold mt-2">Services</h2>
+                </div>
+
+                <div class="row g-4 mx-auto" style="max-width:1100px;">
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+                        <div class="card glass-card service-card hover-elevate h-100 p-4 border-0 shadow-sm text-center">
+                            <div class="card-body">
+                                <span class="material-symbols-outlined text-primary-custom icon-lg mb-3" style="font-variation-settings:'FILL' 1;">business_center</span>
+                                <h3 class="h5 font-headline fw-bold mb-2">IT Consultancy</h3>
+                                <p class="text-muted small mb-0">Strategic guidance to align your technology with business goals.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card glass-card service-card hover-elevate h-100 p-4 border-0 shadow-sm text-center">
+                            <div class="card-body">
+                                <span class="material-symbols-outlined text-primary-custom icon-lg mb-3" style="font-variation-settings:'FILL' 1;">handshake</span>
+                                <h3 class="h5 font-headline fw-bold mb-2">Business Solutions</h3>
+                                <p class="text-muted small mb-0">Custom ERP and CRM systems built around your workflows.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card glass-card service-card hover-elevate h-100 p-4 border-0 shadow-sm text-center">
+                            <div class="card-body">
+                                <span class="material-symbols-outlined text-primary-custom icon-lg mb-3" style="font-variation-settings:'FILL' 1;">laptop_mac</span>
+                                <h3 class="h5 font-headline fw-bold mb-2">App Development</h3>
+                                <p class="text-muted small mb-0">Web and mobile applications crafted with modern stacks.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+                        <div class="card glass-card service-card hover-elevate h-100 p-4 border-0 shadow-sm text-center">
+                            <div class="card-body">
+                                <span class="material-symbols-outlined text-primary-custom icon-lg mb-3" style="font-variation-settings:'FILL' 1;">bug_report</span>
+                                <h3 class="h5 font-headline fw-bold mb-2">Automation Testing</h3>
+                                <p class="text-muted small mb-0">QA pipelines that find bugs before your users do.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card glass-card service-card hover-elevate h-100 p-4 border-0 shadow-sm text-center">
+                            <div class="card-body">
+                                <span class="material-symbols-outlined text-primary-custom icon-lg mb-3" style="font-variation-settings:'FILL' 1;">edit_note</span>
+                                <h3 class="h5 font-headline fw-bold mb-2">Technical Blogs</h3>
+                                <p class="text-muted small mb-0">Expert-authored articles and thought leadership content.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card glass-card service-card hover-elevate h-100 p-4 border-0 shadow-sm text-center">
+                            <div class="card-body">
+                                <span class="material-symbols-outlined text-primary-custom icon-lg mb-3" style="font-variation-settings:'FILL' 1;">support_agent</span>
+                                <h3 class="h5 font-headline fw-bold mb-2">Support &amp; Maintenance</h3>
+                                <p class="text-muted small mb-0">Round-the-clock support and proactive system maintenance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-5" data-aos="fade-up">
+                    <button id="btn-request-callback"
+                            class="btn bg-primary-custom text-white rounded-pill px-5 py-2 font-headline fw-bold hover-elevate shadow btn-magnetic">
+                        Request Callback
+                        <span class="material-symbols-outlined ms-1" style="vertical-align:-4px;font-size:18px;font-variation-settings:'FILL' 1;">call</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════
+             TESTIMONIALS
+        ══════════════════════════════════════════════ -->
+        <section class="py-5 testimonials-section">
+            <div class="container py-4 px-4 px-lg-5">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <span class="section-badge mb-3 d-inline-block">What Clients Say</span>
+                    <h2 class="display-5 font-headline fw-bold mt-2">Loved by Businesses</h2>
+                    <p class="text-muted mt-2 mx-auto" style="max-width:500px;">Real stories from companies that trusted Shardeen to transform their operations.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+                        <div class="testimonial-card p-4 shadow-sm h-100">
+                            <div class="star-rating mb-3">★★★★★</div>
+                            <p class="text-muted mb-4" style="font-size:0.92rem;line-height:1.7;">
+                                "Shardeen built our entire logistics platform from scratch. The attention to detail and the personalised approach are unmatched. Highly recommended!"
+                            </p>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white"
+                                     style="width:42px;height:42px;background:linear-gradient(135deg,#7c3aed,#a855f7);flex-shrink:0;">R</div>
+                                <div>
+                                    <p class="fw-bold mb-0 small">Rajesh Mehta</p>
+                                    <p class="text-muted mb-0" style="font-size:0.75rem;">CEO, NashikLogistics</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="testimonial-card p-4 shadow-sm h-100">
+                            <div class="star-rating mb-3">★★★★★</div>
+                            <p class="text-muted mb-4" style="font-size:0.92rem;line-height:1.7;">
+                                "The Clique product saved us hours of manual data entry every week. The integration with Tally is seamless and the support team is always responsive."
+                            </p>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white"
+                                     style="width:42px;height:42px;background:linear-gradient(135deg,#f472b6,#7c3aed);flex-shrink:0;">P</div>
+                                <div>
+                                    <p class="fw-bold mb-0 small">Priya Sharma</p>
+                                    <p class="text-muted mb-0" style="font-size:0.75rem;">CFO, InfoSol Pvt. Ltd.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="testimonial-card p-4 shadow-sm h-100">
+                            <div class="star-rating mb-3">★★★★★</div>
+                            <p class="text-muted mb-4" style="font-size:0.92rem;line-height:1.7;">
+                                "Our MVP was delivered on time and within budget. The team walked with us every step of the way and the product exceeded our expectations."
+                            </p>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white"
+                                     style="width:42px;height:42px;background:linear-gradient(135deg,#6366f1,#a855f7);flex-shrink:0;">A</div>
+                                <div>
+                                    <p class="fw-bold mb-0 small">Ankit Desai</p>
+                                    <p class="text-muted mb-0" style="font-size:0.75rem;">Founder, DataBridge Co.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════
+             CTA BANNER
+        ══════════════════════════════════════════════ -->
+        <section class="py-5 px-4 mb-2">
+            <div class="container px-4 px-lg-5">
+                <div class="luminous-gradient rounded-3xl p-5 text-center position-relative overflow-hidden text-white shadow-lg cta-inner">
+                    <div class="position-relative py-4" style="z-index:1;">
+                        <span class="section-badge mb-4 d-inline-block" style="background:rgba(255,255,255,0.15);color:white;border-color:rgba(255,255,255,0.3);">Ready to Begin?</span>
+                        <h2 class="display-4 font-headline fw-bold mb-4" data-aos="fade-up">Ready to Architect Your Future?</h2>
+                        <p class="lead mx-auto mb-5" style="max-width:600px;opacity:0.9;" data-aos="fade-up" data-aos-delay="100">
+                            Join startups and enterprises that have transformed their digital landscape with our personalised, cost-effective solutions.
+                        </p>
+                        <button id="btn-strategy-session"
+                                class="btn btn-light btn-lg rounded-pill px-5 py-3 font-headline fw-bold text-primary-custom hover-elevate shadow btn-magnetic"
+                                data-aos="fade-up" data-aos-delay="200">
+                            Schedule a Strategy Session
+                            <span class="material-symbols-outlined ms-2" style="vertical-align:-4px;font-size:20px;">calendar_today</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ── Footer (injected by js/footer.js) ── -->
+    <div id="site-footer"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/footer.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
